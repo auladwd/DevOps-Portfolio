@@ -1,0 +1,1245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Full Stack & DevOps Engineer — MERN Stack, Docker, Kubernetes, AWS, CI/CD"
+    />
+    <title>Aulad Hossen — Full Stack & DevOps Engineer</title>
+    <style>
+      *{margin:0;padding:0;box-sizing:border-box}
+      :root{
+      --bg:#0a0e1a;--bg2:#0f1525;--bg3:#141929;--card:#141d35;--card2:#1a2340;
+      --border:#1e2d50;--border2:#2a3f6f;
+      --text:#e8edf8;--text2:#8899bb;--text3:#556680;
+      --accent:#4f8ef7;--accent2:#7c3aed;--accent3:#06d6a0;--accent4:#f59e0b;
+      --grad:linear-gradient(135deg,#4f8ef7,#7c3aed);
+      --font:'Inter',system-ui,sans-serif;
+      }
+      [data-theme="light"]{
+      --bg:#f0f4ff;--bg2:#e8edf8;--bg3:#dde5f5;--card:#fff;--card2:#f5f8ff;
+      --border:#d0daf0;--border2:#b0c0e0;
+      --text:#0f1525;--text2:#3a4a70;--text3:#7080a0;
+      --accent:#2563eb;--accent2:#6d28d9;--accent3:#059669;--accent4:#d97706;
+      }
+      html{scroll-behavior:smooth}
+      body{background:var(--bg);color:var(--text);font-family:var(--font);overflow-x:hidden;line-height:1.6}
+
+      /* SCROLLBAR */
+      ::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+      /* NAV */
+      nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;background:rgba(10,14,26,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);transition:.3s}
+      .nav-logo{font-size:1.1rem;font-weight:700;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.5px}
+      .nav-links{display:flex;gap:1.5rem;list-style:none}
+      .nav-links a{color:var(--text2);text-decoration:none;font-size:.85rem;letter-spacing:.5px;transition:.2s;text-transform:uppercase}
+      .nav-links a:hover{color:var(--accent)}
+      .nav-actions{display:flex;align-items:center;gap:.75rem}
+      #theme-btn{background:var(--card);border:1px solid var(--border);color:var(--text2);padding:.4rem .75rem;border-radius:6px;cursor:pointer;font-size:.8rem;transition:.2s}
+      #theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+      .nav-cta{background:var(--grad);color:#fff;border:none;padding:.45rem 1rem;border-radius:6px;font-size:.82rem;cursor:pointer;font-weight:600;transition:.2s}
+      .nav-cta:hover{opacity:.85;transform:translateY(-1px)}
+      .hamburger{display:none;flex-direction:column;gap:4px;cursor:pointer;background:none;border:none;padding:4px}
+      .hamburger span{display:block;width:22px;height:2px;background:var(--text2);border-radius:2px;transition:.3s}
+      .mobile-nav{display:none;position:fixed;top:60px;left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--border);z-index:99;padding:1rem 2rem;flex-direction:column;gap:.75rem}
+      .mobile-nav a{color:var(--text2);text-decoration:none;font-size:.9rem;padding:.5rem 0;border-bottom:1px solid var(--border);transition:.2s}
+      .mobile-nav a:hover{color:var(--accent)}
+      .mobile-nav.open{display:flex}
+
+      /* GRID BG */
+      .grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(79,142,247,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(79,142,247,.04) 1px,transparent 1px);background-size:40px 40px}
+      .glow-orb{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0}
+      .orb1{width:400px;height:400px;background:rgba(79,142,247,.12);top:-100px;left:-100px}
+      .orb2{width:300px;height:300px;background:rgba(124,58,237,.1);bottom:0;right:-50px}
+      .orb3{width:250px;height:250px;background:rgba(6,214,160,.08);top:50%;left:50%}
+
+      section{position:relative;z-index:1}
+
+      /* HERO */
+      #hero{min-height:100vh;display:flex;align-items:center;padding:6rem 2rem 4rem;max-width:1200px;margin:0 auto}
+      .hero-content{flex:1;max-width:600px}
+      .hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(79,142,247,.1);border:1px solid rgba(79,142,247,.3);color:var(--accent);padding:.35rem .9rem;border-radius:20px;font-size:.78rem;font-weight:600;margin-bottom:1.5rem;letter-spacing:.5px;text-transform:uppercase}
+      .hero-badge span{width:6px;height:6px;background:var(--accent3);border-radius:50%;display:inline-block;animation:pulse 2s infinite}
+      h1.hero-title{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;line-height:1.15;letter-spacing:-1.5px;margin-bottom:.75rem}
+      .hero-title .name{display:block;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+      .role-switcher{font-size:clamp(1rem,2.5vw,1.3rem);color:var(--text2);margin-bottom:1.25rem;min-height:2rem}
+      #typed{color:var(--accent3);font-weight:600}
+      .cursor{animation:blink .7s infinite;color:var(--accent)}
+      .hero-desc{color:var(--text2);font-size:.95rem;max-width:500px;margin-bottom:2rem;line-height:1.8}
+      .hero-btns{display:flex;gap:.75rem;flex-wrap:wrap}
+      .btn-primary{background:var(--grad);color:#fff;border:none;padding:.7rem 1.5rem;border-radius:8px;font-size:.88rem;font-weight:600;cursor:pointer;transition:.25s;text-decoration:none;display:inline-block}
+      .btn-primary:hover{opacity:.85;transform:translateY(-2px)}
+      .btn-outline{background:transparent;color:var(--accent);border:1px solid var(--accent);padding:.7rem 1.5rem;border-radius:8px;font-size:.88rem;font-weight:600;cursor:pointer;transition:.25s;text-decoration:none;display:inline-block}
+      .btn-outline:hover{background:rgba(79,142,247,.1);transform:translateY(-2px)}
+      .hero-stats{display:flex;gap:2rem;margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border)}
+      .stat-item{text-align:center}
+      .stat-num{font-size:1.6rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+      .stat-label{font-size:.75rem;color:var(--text3);text-transform:uppercase;letter-spacing:.5px}
+      .hero-visual{flex:1;display:flex;justify-content:center;align-items:center;padding:2rem}
+      .terminal{background:#0d1117;border:1px solid var(--border2);border-radius:12px;padding:1.25rem;width:100%;max-width:400px;font-family:'JetBrains Mono','Fira Code',monospace;font-size:.8rem}
+      .term-bar{display:flex;align-items:center;gap:.5rem;margin-bottom:1rem;padding-bottom:.75rem;border-bottom:1px solid var(--border)}
+      .term-dot{width:10px;height:10px;border-radius:50%}
+      .term-title{font-size:.75rem;color:var(--text3);flex:1;text-align:center}
+      .term-line{margin-bottom:.4rem;line-height:1.6}
+      .term-prompt{color:var(--accent3)}
+      .term-cmd{color:var(--text)}
+      .term-out{color:var(--text2)}
+      .term-success{color:#4ade80}
+      .term-warn{color:var(--accent4)}
+      .term-accent{color:var(--accent)}
+      .tech-float{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+      .tech-badge{background:var(--card2);border:1px solid var(--border);color:var(--text2);padding:.3rem .7rem;border-radius:20px;font-size:.72rem;font-weight:600;transition:.3s;cursor:default}
+      .tech-badge:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+      /* SECTIONS */
+      .section{padding:5rem 2rem;max-width:1200px;margin:0 auto}
+      .section-header{text-align:center;margin-bottom:3rem}
+      .section-tag{display:inline-block;background:rgba(79,142,247,.1);border:1px solid rgba(79,142,247,.25);color:var(--accent);font-size:.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:.3rem .9rem;border-radius:20px;margin-bottom:.75rem}
+      .section-title{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;letter-spacing:-1px;margin-bottom:.75rem}
+      .section-title span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+      .section-sub{color:var(--text2);font-size:.9rem;max-width:500px;margin:0 auto}
+      .divider{width:60px;height:3px;background:var(--grad);border-radius:2px;margin:1rem auto 0}
+
+      /* ABOUT */
+      .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+      .about-img{position:relative}
+      .avatar-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;text-align:center}
+      .avatar{width:100px;height:100px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:2.5rem;margin:0 auto 1rem;font-weight:800;color:#fff}
+      .avatar-name{font-size:1.1rem;font-weight:700;margin-bottom:.25rem}
+      .avatar-role{color:var(--accent);font-size:.82rem;font-weight:600;margin-bottom:1rem}
+      .avatar-tags{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}
+      .avatar-tag{background:rgba(79,142,247,.1);border:1px solid rgba(79,142,247,.2);color:var(--accent);padding:.2rem .6rem;border-radius:12px;font-size:.72rem;font-weight:600}
+      .about-text h3{font-size:1.3rem;font-weight:700;margin-bottom:.75rem}
+      .about-text p{color:var(--text2);font-size:.9rem;line-height:1.9;margin-bottom:1rem}
+      .skill-bars{margin-top:1.5rem}
+      .skill-item{margin-bottom:1rem}
+      .skill-label{display:flex;justify-content:space-between;margin-bottom:.35rem;font-size:.8rem;font-weight:600}
+      .skill-label span:last-child{color:var(--text3)}
+      .skill-track{background:var(--bg3);border-radius:4px;height:6px;overflow:hidden}
+      .skill-fill{height:100%;border-radius:4px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.4,0,.2,1)}
+      .skill-fill.animated{transform:scaleX(1)}
+
+      /* TECH STACK */
+      .stack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:1rem}
+      .stack-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;text-align:center;transition:.3s;cursor:default}
+      .stack-card:hover{border-color:var(--accent);transform:translateY(-4px);background:var(--card2)}
+      .stack-icon{font-size:2rem;margin-bottom:.5rem}
+      .stack-name{font-size:.78rem;font-weight:700;color:var(--text);margin-bottom:.2rem}
+      .stack-cat{font-size:.68rem;color:var(--text3)}
+      .stack-categories{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:2rem}
+      .cat-btn{background:var(--card);border:1px solid var(--border);color:var(--text2);padding:.35rem .9rem;border-radius:20px;font-size:.78rem;cursor:pointer;transition:.2s;font-family:var(--font)}
+      .cat-btn.active,.cat-btn:hover{background:rgba(79,142,247,.1);border-color:var(--accent);color:var(--accent)}
+
+      /* PROJECTS */
+      .proj-filter{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:2rem}
+      .filter-btn{background:var(--card);border:1px solid var(--border);color:var(--text2);padding:.4rem 1rem;border-radius:20px;font-size:.8rem;cursor:pointer;transition:.2s;font-family:var(--font)}
+      .filter-btn.active,.filter-btn:hover{background:var(--grad);color:#fff;border-color:transparent}
+      .proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem}
+      .proj-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:.3s;position:relative}
+      .proj-card:hover{border-color:var(--border2);transform:translateY(-4px)}
+      .proj-header{padding:1.5rem 1.5rem 1rem;border-bottom:1px solid var(--border)}
+      .proj-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem}
+      .proj-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+      .proj-links{display:flex;gap:.5rem}
+      .proj-link{background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:.3rem .6rem;border-radius:6px;font-size:.72rem;text-decoration:none;transition:.2s;cursor:pointer;display:inline-flex;align-items:center;gap:.3rem}
+      .proj-link:hover{border-color:var(--accent);color:var(--accent)}
+      .proj-title{font-size:1rem;font-weight:700;margin-bottom:.4rem}
+      .proj-desc{color:var(--text2);font-size:.82rem;line-height:1.7}
+      .proj-body{padding:1rem 1.5rem 1.5rem}
+      .proj-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.75rem}
+      .proj-tag{padding:.2rem .6rem;border-radius:10px;font-size:.68rem;font-weight:700}
+      .tag-mern{background:rgba(79,142,247,.12);color:var(--accent);border:1px solid rgba(79,142,247,.2)}
+      .tag-devops{background:rgba(6,214,160,.12);color:var(--accent3);border:1px solid rgba(6,214,160,.2)}
+      .tag-aws{background:rgba(245,158,11,.12);color:var(--accent4);border:1px solid rgba(245,158,11,.2)}
+      .tag-docker{background:rgba(124,58,237,.12);color:#a78bfa;border:1px solid rgba(124,58,237,.2)}
+      .proj-cat{position:absolute;top:.75rem;right:.75rem;background:var(--bg);border:1px solid var(--border);color:var(--text3);padding:.2rem .5rem;border-radius:8px;font-size:.65rem;font-weight:700;text-transform:uppercase}
+
+      /* TIMELINE */
+      .timeline{position:relative;padding-left:2rem}
+      .timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent),var(--accent2),var(--accent3))}
+      .tl-item{position:relative;margin-bottom:2rem;padding-left:1.5rem}
+      .tl-dot{position:absolute;left:-2.6rem;top:.25rem;width:14px;height:14px;border-radius:50%;background:var(--grad);border:2px solid var(--bg)}
+      .tl-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;transition:.3s}
+      .tl-card:hover{border-color:var(--border2)}
+      .tl-date{font-size:.72rem;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.4rem}
+      .tl-title{font-size:.95rem;font-weight:700;margin-bottom:.35rem}
+      .tl-desc{font-size:.82rem;color:var(--text2);line-height:1.7}
+      .tl-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}
+      .tl-chip{background:var(--bg3);color:var(--text2);padding:.2rem .55rem;border-radius:8px;font-size:.68rem;font-weight:600}
+
+      /* GITHUB STATS */
+      .gh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-bottom:2rem}
+      .gh-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;text-align:center;transition:.3s}
+      .gh-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+      .gh-num{font-size:2rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+      .gh-label{font-size:.75rem;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-top:.25rem}
+      .gh-langs{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem}
+      .lang-item{display:flex;align-items:center;gap.75rem;margin-bottom:.9rem}
+      .lang-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-right:.75rem}
+      .lang-name{font-size:.82rem;font-weight:600;flex:1}
+      .lang-bar-wrap{flex:2;background:var(--bg3);border-radius:4px;height:6px;overflow:hidden}
+      .lang-bar{height:100%;border-radius:4px;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+      .lang-pct{font-size:.75rem;color:var(--text3);min-width:35px;text-align:right}
+      .gh-contrib{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-top:1rem;overflow-x:auto}
+      .contrib-title{font-size:.8rem;color:var(--text2);margin-bottom:1rem;font-weight:600}
+      .contrib-grid{display:flex;gap:3px;flex-wrap:nowrap}
+      .contrib-col{display:flex;flex-direction:column;gap:3px}
+      .contrib-cell{width:11px;height:11px;border-radius:2px;transition:.2s}
+      .contrib-cell:hover{opacity:.8;transform:scale(1.2)}
+
+      /* CERTS */
+      .cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem}
+      .cert-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;transition:.3s;display:flex;flex-direction:column}
+      .cert-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+      .cert-badge{font-size:2.5rem;margin-bottom:1rem}
+      .cert-issuer{font-size:.72rem;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.4rem}
+      .cert-name{font-size:.95rem;font-weight:700;margin-bottom:.5rem;line-height:1.4}
+      .cert-date{font-size:.75rem;color:var(--text3);margin-top:auto;padding-top:.75rem;border-top:1px solid var(--border)}
+      .cert-status{display:inline-flex;align-items:center;gap:.3rem;padding:.2rem .55rem;border-radius:8px;font-size:.68rem;font-weight:700;margin-top:.5rem}
+      .status-active{background:rgba(6,214,160,.12);color:var(--accent3);border:1px solid rgba(6,214,160,.2)}
+      .status-ip{background:rgba(245,158,11,.12);color:var(--accent4);border:1px solid rgba(245,158,11,.2)}
+
+      /* CONTACT */
+      .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+      .contact-info h3{font-size:1.2rem;font-weight:700;margin-bottom:.75rem}
+      .contact-info p{color:var(--text2);font-size:.88rem;line-height:1.9;margin-bottom:1.5rem}
+      .contact-links{display:flex;flex-direction:column;gap:.75rem}
+      .contact-link{display:flex;align-items:center;gap.75rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;text-decoration:none;color:var(--text);transition:.3s}
+      .contact-link:hover{border-color:var(--accent);transform:translateX(4px)}
+      .contact-link-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;margin-right:.75rem}
+      .contact-link-text{font-size:.85rem;font-weight:600}
+      .contact-link-sub{font-size:.75rem;color:var(--text3);margin-top:.1rem}
+      .contact-form{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:2rem}
+      .form-group{margin-bottom:1.25rem}
+      .form-label{font-size:.78rem;font-weight:600;color:var(--text2);display:block;margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.5px}
+      .form-input{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:.7rem 1rem;border-radius:8px;font-size:.88rem;transition:.2s;outline:none;font-family:var(--font)}
+      .form-input:focus{border-color:var(--accent);background:var(--card2)}
+      textarea.form-input{min-height:120px;resize:vertical}
+      .form-btn{width:100%;background:var(--grad);color:#fff;border:none;padding:.8rem;border-radius:8px;font-size:.9rem;font-weight:700;cursor:pointer;transition:.25s;font-family:var(--font)}
+      .form-btn:hover{opacity:.85;transform:translateY(-2px)}
+      .form-success{text-align:center;padding:1rem;background:rgba(6,214,160,.1);border:1px solid rgba(6,214,160,.2);border-radius:8px;color:var(--accent3);font-size:.85rem;margin-top:1rem;display:none}
+
+      /* FOOTER */
+      footer{background:var(--bg2);border-top:1px solid var(--border);padding:2rem;text-align:center;position:relative;z-index:1}
+      .footer-logo{font-size:1rem;font-weight:700;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.5rem}
+      footer p{color:var(--text3);font-size:.78rem}
+      footer a{color:var(--accent);text-decoration:none}
+
+      /* ANIMATIONS */
+      @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+      @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+      @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+      @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+      .fade-in{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+      .fade-in.visible{opacity:1;transform:translateY(0)}
+      .hero-content>*{animation:fadeInUp .7s ease both}
+      .hero-content>*:nth-child(1){animation-delay:.1s}
+      .hero-content>*:nth-child(2){animation-delay:.2s}
+      .hero-content>*:nth-child(3){animation-delay:.3s}
+      .hero-content>*:nth-child(4){animation-delay:.4s}
+      .hero-content>*:nth-child(5){animation-delay:.5s}
+      .hero-content>*:nth-child(6){animation-delay:.6s}
+      .hero-visual{animation:fadeInUp .9s ease .4s both}
+      .terminal{animation:float 4s ease-in-out infinite}
+      .progress-bar{height:3px;background:var(--grad);position:fixed;top:0;left:0;z-index:200;transition:width .1s}
+
+      /* RESPONSIVE */
+      @media(max-width:900px){
+      .about-grid,.contact-grid{grid-template-columns:1fr}
+      .hero-visual{display:none}
+      #hero{justify-content:center}
+      .nav-links{display:none}
+      .hamburger{display:flex}
+      .nav-cta{display:none}
+      }
+      @media(max-width:600px){
+      .gh-grid{grid-template-columns:1fr 1fr}
+      .hero-stats{gap:1rem}
+      .section{padding:3.5rem 1.25rem}
+      nav{padding:.75rem 1.25rem}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="progress-bar" id="progress"></div>
+    <div class="grid-bg"></div>
+    <div class="glow-orb orb1"></div>
+    <div class="glow-orb orb2"></div>
+    <div class="glow-orb orb3"></div>
+
+    <!-- NAV -->
+    <nav id="navbar">
+      <div class="nav-logo">Aulad.dev</div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#github">GitHub</a></li>
+        <li><a href="#certs">Certs</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="theme-btn" onclick="toggleTheme()">☀ Light</button>
+        <button
+          class="nav-cta"
+          onclick="
+            document
+              .getElementById('contact')
+              .scrollIntoView({ behavior: 'smooth' })
+          "
+        >
+          Hire Me
+        </button>
+        <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+    <div class="mobile-nav" id="mobile-nav">
+      <a href="#about" onclick="closeMenu()">About</a>
+      <a href="#stack" onclick="closeMenu()">Stack</a>
+      <a href="#projects" onclick="closeMenu()">Projects</a>
+      <a href="#journey" onclick="closeMenu()">Journey</a>
+      <a href="#github" onclick="closeMenu()">GitHub</a>
+      <a href="#certs" onclick="closeMenu()">Certs</a>
+      <a href="#contact" onclick="closeMenu()">Contact</a>
+    </div>
+
+    <!-- HERO -->
+    <section id="hero">
+      <div class="hero-content">
+        <div class="hero-badge"><span></span>Open to DevOps & Cloud Roles</div>
+        <h1 class="hero-title">
+          Hi, I'm<br />
+          <span class="name">Md. Aulad Hossen</span>
+        </h1>
+        <div class="role-switcher">
+          I build <span id="typed"></span><span class="cursor">|</span>
+        </div>
+        <p class="hero-desc">
+          Full Stack MERN Developer transitioning into DevOps & Cloud
+          Engineering. I craft scalable web apps and automate everything from
+          code to cloud — Docker, Kubernetes, AWS, CI/CD pipelines, and beyond.
+        </p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn-primary">View My Work</a>
+          <a href="#contact" class="btn-outline">Contact Me</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num">15+</div>
+            <div class="stat-label">Projects</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">2+</div>
+            <div class="stat-label">Years Dev</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">5+</div>
+            <div class="stat-label">Certs</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">∞</div>
+            <div class="stat-label">Coffee ☕</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div>
+          <div class="terminal">
+            <div class="term-bar">
+              <div class="term-dot" style="background: #ff5f57"></div>
+              <div class="term-dot" style="background: #febc2e"></div>
+              <div class="term-dot" style="background: #28c840"></div>
+              <div class="term-title">aulad@devops:~</div>
+            </div>
+            <div class="term-line">
+              <span class="term-prompt">$ </span
+              ><span class="term-cmd">docker build -t myapp .</span>
+            </div>
+            <div class="term-line">
+              <span class="term-success">✓ Successfully built 3a9f2c1d</span>
+            </div>
+            <div class="term-line">
+              <span class="term-prompt">$ </span
+              ><span class="term-cmd">kubectl apply -f deploy.yaml</span>
+            </div>
+            <div class="term-line">
+              <span class="term-success">✓ deployment/myapp created</span>
+            </div>
+            <div class="term-line">
+              <span class="term-prompt">$ </span
+              ><span class="term-cmd">terraform plan -out=tfplan</span>
+            </div>
+            <div class="term-line">
+              <span class="term-warn"
+                >→ 3 to add, 0 to change, 0 to destroy</span
+              >
+            </div>
+            <div class="term-line">
+              <span class="term-prompt">$ </span
+              ><span class="term-cmd">gh workflow run ci.yml</span>
+            </div>
+            <div class="term-line">
+              <span class="term-success">✓ CI/CD pipeline triggered 🚀</span>
+            </div>
+            <div class="term-line">
+              <span class="term-prompt">$ </span
+              ><span class="term-accent" id="term-typing">▌</span>
+            </div>
+          </div>
+          <div class="tech-float">
+            <span class="tech-badge">🐳 Docker</span>
+            <span class="tech-badge">☸ Kubernetes</span>
+            <span class="tech-badge">☁ AWS</span>
+            <span class="tech-badge">⚡ Node.js</span>
+            <span class="tech-badge">⚛ React</span>
+            <span class="tech-badge">🔧 CI/CD</span>
+            <span class="tech-badge">🐧 Linux</span>
+            <span class="tech-badge">🔁 Terraform</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="section fade-in">
+        <div class="section-header">
+          <div class="section-tag">About Me</div>
+          <h2 class="section-title">
+            The <span>Developer Behind</span> the Code
+          </h2>
+          <div class="divider"></div>
+        </div>
+        <div class="about-grid">
+          <div class="about-img fade-in">
+            <div class="avatar-card">
+              <div class="avatar">AH</div>
+              <div class="avatar-name">Md. Aulad Hossen</div>
+              <div class="avatar-role">Full Stack → DevOps Engineer</div>
+              <div class="avatar-tags">
+                <span class="avatar-tag">MERN Stack</span>
+                <span class="avatar-tag">Docker</span>
+                <span class="avatar-tag">Kubernetes</span>
+                <span class="avatar-tag">AWS</span>
+                <span class="avatar-tag">CI/CD</span>
+                <span class="avatar-tag">Linux</span>
+              </div>
+            </div>
+          </div>
+          <div class="about-text fade-in">
+            <h3>Building Products. Automating Infrastructure.</h3>
+            <p>
+              I'm a Full Stack MERN Developer with 2+ years of experience
+              building production-ready web applications. Now I'm bridging the
+              gap between development and operations — containerizing apps,
+              automating pipelines, and architecting scalable cloud
+              infrastructure.
+            </p>
+            <p>
+              My goal: become a complete
+              <strong style="color: var(--accent)"
+                >Cloud DevOps Engineer</strong
+              >
+              who can ship features fast <em>and</em> ensure they run reliably
+              at scale. Every line of code I write, I think about how it'll be
+              deployed, monitored, and maintained.
+            </p>
+            <div class="skill-bars">
+              <div class="skill-item">
+                <div class="skill-label">
+                  <span>MERN Stack</span><span>90%</span>
+                </div>
+                <div class="skill-track">
+                  <div class="skill-fill" style="width: 90%" data-w="90%"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-label">
+                  <span>Docker & Kubernetes</span><span>72%</span>
+                </div>
+                <div class="skill-track">
+                  <div class="skill-fill" style="width: 72%" data-w="72%"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-label">
+                  <span>AWS Cloud</span><span>65%</span>
+                </div>
+                <div class="skill-track">
+                  <div class="skill-fill" style="width: 65%" data-w="65%"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-label">
+                  <span>CI/CD & GitHub Actions</span><span>78%</span>
+                </div>
+                <div class="skill-track">
+                  <div class="skill-fill" style="width: 78%" data-w="78%"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-label">
+                  <span>Linux & Shell Scripting</span><span>80%</span>
+                </div>
+                <div class="skill-track">
+                  <div class="skill-fill" style="width: 80%" data-w="80%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECH STACK -->
+    <section id="stack" style="background: var(--bg2)">
+      <div class="section fade-in">
+        <div class="section-header">
+          <div class="section-tag">Tech Stack</div>
+          <h2 class="section-title">Tools I <span>Work With</span></h2>
+          <p class="section-sub">
+            From frontend to cloud infrastructure — my growing arsenal of
+            technologies
+          </p>
+          <div class="divider"></div>
+        </div>
+        <div class="stack-categories" id="stack-cats">
+          <button class="cat-btn active" onclick="filterStack('all', this)">
+            All
+          </button>
+          <button class="cat-btn" onclick="filterStack('mern', this)">
+            MERN Stack
+          </button>
+          <button class="cat-btn" onclick="filterStack('devops', this)">
+            DevOps
+          </button>
+          <button class="cat-btn" onclick="filterStack('cloud', this)">
+            Cloud
+          </button>
+          <button class="cat-btn" onclick="filterStack('tools', this)">
+            Tools
+          </button>
+        </div>
+        <div class="stack-grid" id="stack-grid"></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section fade-in">
+        <div class="section-header">
+          <div class="section-tag">Projects</div>
+          <h2 class="section-title">Things I've <span>Built</span></h2>
+          <p class="section-sub">
+            Real-world projects spanning full-stack apps to containerized cloud
+            deployments
+          </p>
+          <div class="divider"></div>
+        </div>
+        <div class="proj-filter" id="proj-filter">
+          <button class="filter-btn active" onclick="filterProj('all', this)">
+            All Projects
+          </button>
+          <button class="filter-btn" onclick="filterProj('mern', this)">
+            MERN Stack
+          </button>
+          <button class="filter-btn" onclick="filterProj('devops', this)">
+            DevOps
+          </button>
+          <button class="filter-btn" onclick="filterProj('aws', this)">
+            AWS / Cloud
+          </button>
+        </div>
+        <div class="proj-grid" id="proj-grid"></div>
+      </div>
+    </section>
+
+    <!-- DEVOPS JOURNEY -->
+    <section id="journey" style="background: var(--bg2)">
+      <div class="section fade-in">
+        <div class="section-header">
+          <div class="section-tag">My Journey</div>
+          <h2 class="section-title">DevOps <span>Learning Path</span></h2>
+          <p class="section-sub">
+            From writing React components to orchestrating Kubernetes clusters
+          </p>
+          <div class="divider"></div>
+        </div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
+    <!-- GITHUB STATS -->
+    <section id="github">
+      <div class="section fade-in">
+        <div class="section-header">
+          <div class="section-tag">GitHub</div>
+          <h2 class="section-title">Code <span>Activity</span></h2>
+          <p class="section-sub">
+            Shipping code daily — tracking the journey one commit at a time
+          </p>
+          <div class="divider"></div>
+        </div>
+        <div class="gh-grid">
+          <div class="gh-card fade-in">
+            <div class="gh-num" id="gh-commits">847</div>
+            <div class="gh-label">Total Commits</div>
+          </div>
+          <div class="gh-card fade-in">
+            <div class="gh-num">34</div>
+            <div class="gh-label">Repositories</div>
+          </div>
+          <div class="gh-card fade-in">
+            <div class="gh-num">127</div>
+            <div class="gh-label">PRs Merged</div>
+          </div>
+          <div class="gh-card fade-in">
+            <div class="gh-num">89</div>
+            <div class="gh-label">Issues Solved</div>
+          </div>
+        </div>
+        <div
+          style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem"
+          id="gh-lower"
+        >
+          <div class="gh-langs fade-in">
+            <div
+              style="
+                font-size: 0.85rem;
+                font-weight: 700;
+                margin-bottom: 1.25rem;
+              "
+            >
+              Top Languages
+            </div>
+            <div id="lang-list"></div>
+          </div>
+          <div class="gh-contrib fade-in">
+            <div class="contrib-title">Contribution Graph — Last 6 Months</div>
+            <div class="contrib-grid" id="contrib-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certs" style="background: var(--bg2)">
+      <div class="section fade-in">
+        <div class="section-header">
+          <div class="section-tag">Certifications</div>
+          <h2 class="section-title">Credentials & <span>Achievements</span></h2>
+          <p class="section-sub">
+            Proof of the grind — validated skills from industry leaders
+          </p>
+          <div class="divider"></div>
+        </div>
+        <div class="cert-grid" id="cert-grid"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+   <!-- CONTACT -->
+<section id="contact">
+  <div class="section fade-in">
+    <div class="section-header">
+      <div class="section-tag">Contact</div>
+      <h2 class="section-title">Let's <span>Work Together</span></h2>
+      <p class="section-sub">
+        Looking for a DevOps-focused developer? Let's talk.
+      </p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info fade-in">
+        <h3>Open for Opportunities</h3>
+
+        <p>
+          I'm actively seeking DevOps Engineer, Cloud Engineer, or Full
+          Stack Developer roles. I bring both development and operations
+          perspective — shipping features fast and running them reliably.
+        </p>
+
+        <div class="contact-links">
+
+          <!-- Email -->
+          <a
+            href="mailto:auladinfo@email.com"
+            class="contact-link"
+            target="_blank"
+          >
+            <div
+              class="contact-link-icon"
+              style="background: rgba(79, 142, 247, 0.1)"
+            >
+              📧
+            </div>
+
+            <div>
+              <div class="contact-link-text">Email Me</div>
+              <div class="contact-link-sub">
+                auladinfo@email.com
+              </div>
+            </div>
+          </a>
+
+          <!-- LinkedIn -->
+          <a
+            href="https://linkedin.com/in/auladwd/"
+            class="contact-link"
+            target="_blank"
+          >
+            <div
+              class="contact-link-icon"
+              style="background: rgba(6, 214, 160, 0.1)"
+            >
+              💼
+            </div>
+
+            <div>
+              <div class="contact-link-text">LinkedIn</div>
+              <div class="contact-link-sub">
+                linkedin.com/in/auladwd/
+              </div>
+            </div>
+          </a>
+
+          <!-- GitHub -->
+          <a
+            href="https://github.com/auladwd"
+            class="contact-link"
+            target="_blank"
+          >
+            <div
+              class="contact-link-icon"
+              style="background: rgba(124, 58, 237, 0.1)"
+            >
+              🐙
+            </div>
+
+            <div>
+              <div class="contact-link-text">GitHub</div>
+              <div class="contact-link-sub">
+                github.com/auladwd
+              </div>
+            </div>
+          </a>
+
+          <!-- Resume -->
+          <a
+            href="https://drive.google.com/file/d/1P0ZG8RZSPXSbQQvFvAhdhpCvF_g5gxqY/view?usp=sharing"
+            class="contact-link"
+            target="_blank"
+            download
+          >
+            <div
+              class="contact-link-icon"
+              style="background: rgba(245, 158, 11, 0.1)"
+            >
+              📄
+            </div>
+
+            <div>
+              <div class="contact-link-text">Download Resume</div>
+              <div class="contact-link-sub">
+                PDF — Last updated May 2025
+              </div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="fade-in">
+        <div class="contact-form">
+
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+
+            <input
+              type="text"
+              class="form-input"
+              placeholder="John Doe"
+              id="cf-name"
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+
+            <input
+              type="email"
+              class="form-input"
+              placeholder="john@company.com"
+              id="cf-email"
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Subject</label>
+
+            <input
+              type="text"
+              class="form-input"
+              placeholder="DevOps Engineer Role — XYZ Corp"
+              id="cf-subject"
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Message</label>
+
+            <textarea
+              class="form-input"
+              placeholder="Tell me about the opportunity..."
+              id="cf-msg"
+            ></textarea>
+          </div>
+
+          <button class="form-btn" onclick="submitForm()">
+            Send Message 🚀
+          </button>
+
+          <div class="form-success" id="form-success">
+            ✅ Message sent! I'll get back to you within 24 hours.
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <footer>
+      <div class="footer-logo">Md. Aulad Hossen</div>
+      <p style="margin: 0.5rem 0">
+        Built with ❤️ — Next.js · TypeScript · Tailwind · Framer Motion · ShadCN
+      </p>
+      <p>© 2026 Md. Aulad Hossen · <a href="#">Privacy</a></p>
+    </footer>
+
+    <script>
+      const STACK = [
+        { n: "MongoDB", i: "🍃", c: "Database", cat: "mern" },
+        { n: "Express.js", i: "⚡", c: "Backend", cat: "mern" },
+        { n: "React", i: "⚛", c: "Frontend", cat: "mern" },
+        { n: "Node.js", i: "🟢", c: "Runtime", cat: "mern" },
+        { n: "TypeScript", i: "🔷", c: "Language", cat: "mern" },
+        { n: "Next.js", i: "▲", c: "Framework", cat: "mern" },
+        { n: "Redux", i: "🔮", c: "State", cat: "mern" },
+        { n: "Tailwind CSS", i: "🎨", c: "Styling", cat: "mern" },
+        { n: "Docker", i: "🐳", c: "Container", cat: "devops" },
+        { n: "Kubernetes", i: "☸", c: "Orchestration", cat: "devops" },
+        { n: "GitHub Actions", i: "⚙", c: "CI/CD", cat: "devops" },
+        { n: "Terraform", i: "🔧", c: "IaC", cat: "devops" },
+        { n: "Nginx", i: "🌐", c: "Server", cat: "devops" },
+        { n: "Linux", i: "🐧", c: "OS", cat: "devops" },
+        { n: "Bash", i: "💻", c: "Scripting", cat: "devops" },
+        { n: "Ansible", i: "🔴", c: "Config Mgmt", cat: "devops" },
+        { n: "AWS EC2", i: "☁", c: "Compute", cat: "cloud" },
+        { n: "AWS S3", i: "🪣", c: "Storage", cat: "cloud" },
+        { n: "AWS RDS", i: "🗄", c: "Database", cat: "cloud" },
+        { n: "AWS ECS", i: "🚀", c: "Containers", cat: "cloud" },
+        { n: "AWS Lambda", i: "λ", c: "Serverless", cat: "cloud" },
+        { n: "AWS VPC", i: "🔒", c: "Network", cat: "cloud" },
+        { n: "Route 53", i: "🌍", c: "DNS", cat: "cloud" },
+        { n: "CloudWatch", i: "📊", c: "Monitoring", cat: "cloud" },
+        { n: "Git", i: "🌿", c: "VCS", cat: "tools" },
+        { n: "VS Code", i: "💙", c: "Editor", cat: "tools" },
+        { n: "Postman", i: "📮", c: "API Testing", cat: "tools" },
+        { n: "Prometheus", i: "🔥", c: "Monitoring", cat: "tools" },
+      ];
+      const PROJECTS = [
+        {
+          title: "DevTasker",
+          desc: "Full-stack task management app with real-time updates, JWT auth, and MongoDB aggregation pipelines.",
+          icon: "📋",
+          color: "rgba(79,142,247,.15)",
+          tags: ["React", "Node.js", "MongoDB", "Socket.io"],
+          cat: "mern",
+        },
+        {
+          title: "ShopMERN",
+          desc: "E-commerce platform with Redux cart, Stripe payments, admin dashboard, and AWS S3 image uploads.",
+          icon: "🛒",
+          color: "rgba(124,58,237,.15)",
+          tags: ["MERN", "Redux", "Stripe", "AWS S3"],
+          cat: "mern",
+        },
+        {
+          title: "BlogForge",
+          desc: "Headless CMS blog with Next.js SSG, MDX support, SEO optimization, and Vercel deployment.",
+          icon: "✍",
+          color: "rgba(6,214,160,.15)",
+          tags: ["Next.js", "TypeScript", "MDX", "Vercel"],
+          cat: "mern",
+        },
+        {
+          title: "K8s Microservices",
+          desc: "Deployed a 3-service MERN app on Kubernetes with Ingress, ConfigMaps, and Horizontal Pod Autoscaling.",
+          icon: "☸",
+          color: "rgba(6,214,160,.15)",
+          tags: ["Kubernetes", "Docker", "Nginx", "HPA"],
+          cat: "devops",
+        },
+        {
+          title: "CI/CD Pipeline",
+          desc: "GitHub Actions pipeline: lint → test → Docker build → push to ECR → deploy to ECS with zero-downtime.",
+          icon: "🔁",
+          color: "rgba(79,142,247,.15)",
+          tags: ["GitHub Actions", "Docker", "AWS ECR", "ECS"],
+          cat: "devops",
+        },
+        {
+          title: "IaC with Terraform",
+          desc: "Provisioned full AWS VPC, EC2 auto-scaling groups, RDS, and ALB using Terraform modules.",
+          icon: "🏗",
+          color: "rgba(245,158,11,.15)",
+          tags: ["Terraform", "AWS VPC", "EC2", "RDS"],
+          cat: "aws",
+        },
+        {
+          title: "Serverless API",
+          desc: "Built a REST API with AWS Lambda, API Gateway, DynamoDB, and CloudWatch monitoring.",
+          icon: "λ",
+          color: "rgba(245,158,11,.15)",
+          tags: ["Lambda", "API Gateway", "DynamoDB", "Node.js"],
+          cat: "aws",
+        },
+        {
+          title: "Monitoring Stack",
+          desc: "Set up Prometheus + Grafana dashboards for Node.js app metrics on a Dockerized Ubuntu server.",
+          icon: "📊",
+          color: "rgba(124,58,237,.15)",
+          tags: ["Prometheus", "Grafana", "Docker", "Node.js"],
+          cat: "devops",
+        },
+      ];
+      const TIMELINE = [
+        {
+          date: "Jan 2023",
+          title: "Started MERN Stack Development",
+          desc: "Learned React, Node.js, Express, MongoDB. Built first full-stack projects including a task manager and e-commerce site.",
+          chips: ["React", "Node.js", "MongoDB", "Express"],
+        },
+        {
+          date: "Jun 2023",
+          title: "First Production Deployment",
+          desc: "Deployed a MERN app on DigitalOcean VPS. Learned Ubuntu server management, Nginx reverse proxy, and SSL with Certbot.",
+          chips: ["Linux", "Nginx", "SSL", "VPS"],
+        },
+        {
+          date: "Sep 2023",
+          title: "Discovered Docker",
+          desc: 'Containerized all my apps. Started writing Dockerfiles and docker-compose configurations. Zero "works on my machine" issues.',
+          chips: ["Docker", "docker-compose", "Containers"],
+        },
+        {
+          date: "Dec 2023",
+          title: "AWS Cloud Practitioner",
+          desc: "Completed AWS CCP certification. Learned core services: EC2, S3, RDS, VPC, IAM, Lambda, CloudWatch.",
+          chips: ["AWS", "EC2", "S3", "IAM", "CloudWatch"],
+        },
+        {
+          date: "Mar 2024",
+          title: "Kubernetes & Orchestration",
+          desc: "Learned Kubernetes from scratch — Pods, Deployments, Services, Ingress, ConfigMaps, Secrets, and HPA.",
+          chips: ["Kubernetes", "kubectl", "Helm", "Ingress"],
+        },
+        {
+          date: "Jun 2024",
+          title: "CI/CD with GitHub Actions",
+          desc: "Built complete pipelines: test → build → push to ECR → deploy to ECS. Automated the entire release process.",
+          chips: ["GitHub Actions", "CI/CD", "ECR", "ECS"],
+        },
+        {
+          date: "Oct 2024",
+          title: "Infrastructure as Code",
+          desc: "Mastered Terraform for AWS. Wrote reusable modules for VPC, ECS, RDS. Started learning Ansible for config management.",
+          chips: ["Terraform", "Ansible", "IaC", "Modules"],
+        },
+        {
+          date: "Present",
+          title: "AWS Solutions Architect — In Progress",
+          desc: "Preparing for AWS SAA-C03. Deepening knowledge of advanced AWS services, high availability, and cost optimization.",
+          chips: ["AWS SAA-C03", "HA", "Auto Scaling", "CDN"],
+        },
+      ];
+      const CERTS = [
+        {
+          badge: "☁",
+          issuer: "Amazon Web Services",
+          name: "AWS Certified Cloud Practitioner",
+          date: "Earned: March 2024",
+          status: "active",
+        },
+        {
+          badge: "🐳",
+          issuer: "Docker",
+          name: "Docker Certified Associate",
+          date: "Earned: June 2024",
+          status: "active",
+        },
+        {
+          badge: "⚡",
+          issuer: "freeCodeCamp",
+          name: "JavaScript Algorithms & Data Structures",
+          date: "Earned: August 2023",
+          status: "active",
+        },
+        {
+          badge: "☸",
+          issuer: "CNCF / KodeKloud",
+          name: "Certified Kubernetes Application Developer",
+          date: "Target: Q3 2025",
+          status: "ip",
+        },
+        {
+          badge: "🏆",
+          issuer: "Amazon Web Services",
+          name: "AWS Solutions Architect Associate",
+          date: "Target: Q4 2025",
+          status: "ip",
+        },
+        {
+          badge: "🔧",
+          issuer: "HashiCorp",
+          name: "Terraform Associate",
+          date: "Target: Q1 2026",
+          status: "ip",
+        },
+      ];
+      const LANGS = [
+        { name: "JavaScript", pct: 38, color: "#f59e0b" },
+        { name: "TypeScript", pct: 22, color: "#4f8ef7" },
+        { name: "Python", pct: 14, color: "#06d6a0" },
+        { name: "Bash/Shell", pct: 12, color: "#a78bfa" },
+        { name: "HCL (Terraform)", pct: 8, color: "#7c3aed" },
+        { name: "YAML", pct: 6, color: "#f97316" },
+      ];
+
+      let currentStackFilter = "all";
+      let currentProjFilter = "all";
+
+      function renderStack(filter) {
+        const g = document.getElementById("stack-grid");
+        const items =
+          filter === "all" ? STACK : STACK.filter((s) => s.cat === filter);
+        g.innerHTML = items
+          .map(
+            (s) =>
+              `<div class="stack-card"><div class="stack-icon">${s.i}</div><div class="stack-name">${s.n}</div><div class="stack-cat">${s.c}</div></div>`,
+          )
+          .join("");
+      }
+      function filterStack(f, btn) {
+        currentStackFilter = f;
+        document
+          .querySelectorAll("#stack-cats .cat-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderStack(f);
+      }
+      function renderProjects(filter) {
+        const g = document.getElementById("proj-grid");
+        const items =
+          filter === "all"
+            ? PROJECTS
+            : PROJECTS.filter((p) => p.cat === filter);
+        g.innerHTML = items
+          .map(
+            (p) => `
+    <div class="proj-card">
+      <span class="proj-cat">${p.cat.toUpperCase()}</span>
+      <div class="proj-header">
+        <div class="proj-top">
+          <div class="proj-icon" style="background:${p.color}">${p.icon}</div>
+          <div class="proj-links">
+            <span class="proj-link">⬡ Demo</span>
+            <span class="proj-link">◈ GitHub</span>
+          </div>
+        </div>
+        <div class="proj-title">${p.title}</div>
+        <div class="proj-desc">${p.desc}</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">${p.tags.map((t) => `<span class="proj-tag ${p.cat === "mern" ? "tag-mern" : p.cat === "devops" ? "tag-devops" : p.cat === "aws" ? "tag-aws" : "tag-docker"}">${t}</span>`).join("")}</div>
+      </div>
+    </div>`,
+          )
+          .join("");
+      }
+      function filterProj(f, btn) {
+        currentProjFilter = f;
+        document
+          .querySelectorAll("#proj-filter .filter-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProjects(f);
+      }
+      function renderTimeline() {
+        document.getElementById("timeline").innerHTML = TIMELINE.map(
+          (t) => `
+    <div class="tl-item fade-in">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-date">${t.date}</div>
+        <div class="tl-title">${t.title}</div>
+        <div class="tl-desc">${t.desc}</div>
+        <div class="tl-chips">${t.chips.map((c) => `<span class="tl-chip">${c}</span>`).join("")}</div>
+      </div>
+    </div>`,
+        ).join("");
+      }
+      function renderCerts() {
+        document.getElementById("cert-grid").innerHTML = CERTS.map(
+          (c) => `
+    <div class="cert-card fade-in">
+      <div class="cert-badge">${c.badge}</div>
+      <div class="cert-issuer">${c.issuer}</div>
+      <div class="cert-name">${c.name}</div>
+      <div class="cert-date">${c.date}</div>
+      <span class="cert-status ${c.status === "active" ? "status-active" : "status-ip"}">${c.status === "active" ? "✓ Earned" : "⏳ In Progress"}</span>
+    </div>`,
+        ).join("");
+      }
+      function renderLangs() {
+        document.getElementById("lang-list").innerHTML = LANGS.map(
+          (l) => `
+    <div class="lang-item">
+      <div class="lang-dot" style="background:${l.color}"></div>
+      <div class="lang-name">${l.name}</div>
+      <div class="lang-bar-wrap"><div class="lang-bar" style="background:${l.color};width:${l.pct}%"></div></div>
+      <div class="lang-pct">${l.pct}%</div>
+    </div>`,
+        ).join("");
+      }
+      function renderContrib() {
+        const g = document.getElementById("contrib-grid");
+        const levels = ["#1a2340", "#1e3a6e", "#2563eb", "#4f8ef7", "#93c5fd"];
+        let html = "";
+        for (let w = 0; w < 26; w++) {
+          html += '<div class="contrib-col">';
+          for (let d = 0; d < 7; d++) {
+            const lv = Math.floor(Math.random() * 5);
+            const title =
+              lv === 0
+                ? "No contributions"
+                : `${Math.floor(Math.random() * 8) + 1} contributions`;
+            html += `<div class="contrib-cell" style="background:${levels[lv]}" title="${title}"></div>`;
+          }
+          html += "</div>";
+        }
+        g.innerHTML = html;
+      }
+
+      const roles = [
+        "scalable MERN apps",
+        "CI/CD pipelines",
+        "Docker containers",
+        "Kubernetes clusters",
+        "cloud infrastructure",
+        "automated deployments",
+      ];
+      let ri = 0,
+        ci = 0,
+        del = false;
+      function typeRole() {
+        const el = document.getElementById("typed");
+        const cur = roles[ri];
+        if (!del) {
+          el.textContent = cur.slice(0, ci + 1);
+          ci++;
+          if (ci === cur.length) {
+            del = true;
+            setTimeout(typeRole, 1800);
+            return;
+          }
+        } else {
+          el.textContent = cur.slice(0, ci - 1);
+          ci--;
+          if (ci === 0) {
+            del = false;
+            ri = (ri + 1) % roles.length;
+          }
+        }
+        setTimeout(typeRole, del ? 50 : 80);
+      }
+
+      function toggleTheme() {
+        const b = document.documentElement;
+        const isDark = !b.hasAttribute("data-theme");
+        b.setAttribute("data-theme", isDark ? "light" : "");
+        if (!isDark) b.removeAttribute("data-theme");
+        document.getElementById("theme-btn").textContent = isDark
+          ? "🌙 Dark"
+          : "☀ Light";
+      }
+      function toggleMenu() {
+        document.getElementById("mobile-nav").classList.toggle("open");
+      }
+      function closeMenu() {
+        document.getElementById("mobile-nav").classList.remove("open");
+      }
+
+      function submitForm() {
+        const n = document.getElementById("cf-name").value;
+        const e = document.getElementById("cf-email").value;
+        if (!n || !e) {
+          alert("Please fill in your name and email.");
+          return;
+        }
+        document.getElementById("form-success").style.display = "block";
+        setTimeout(
+          () =>
+            (document.getElementById("form-success").style.display = "none"),
+          5000,
+        );
+      }
+
+      window.addEventListener("scroll", () => {
+        const s = document.documentElement.scrollTop || document.body.scrollTop;
+        const h =
+          document.documentElement.scrollHeight -
+          document.documentElement.clientHeight;
+        document.getElementById("progress").style.width = (s / h) * 100 + "%";
+        document.querySelectorAll(".fade-in").forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight - 80) {
+            el.classList.add("visible");
+            el.querySelectorAll(".skill-fill").forEach((f) =>
+              f.classList.add("animated"),
+            );
+          }
+        });
+        document.querySelectorAll(".tl-item.fade-in").forEach((el) => {
+          if (el.getBoundingClientRect().top < window.innerHeight - 80)
+            el.classList.add("visible");
+        });
+      });
+
+      renderStack("all");
+      renderProjects("all");
+      renderTimeline();
+      renderCerts();
+      renderLangs();
+      renderContrib();
+      setTimeout(typeRole, 800);
+      document.querySelectorAll(".fade-in").forEach((el) => {
+        if (el.getBoundingClientRect().top < window.innerHeight)
+          el.classList.add("visible");
+      });
+
+      const gh = document.getElementById("gh-lower");
+      if (window.innerWidth < 640 && gh) {
+        gh.style.gridTemplateColumns = "1fr";
+      }
+    </script>
+  </body>
+</html>
